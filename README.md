@@ -1,2 +1,36 @@
 # promptdiff
-Compare local prompt versions and display changes to variables and instruction sections.
+
+`promptdiff` is a tiny offline CLI for prompt authors who keep local template files and need to know whether a proposed edit breaks callers that still provide the old variables.
+
+## User problem
+
+A prompt template may contain variables like `{{customer_name}}` and instruction sections like `## Rules`. Removing a variable is often a breaking change; changing a section is review-worthy. This first version reports both without network access or external packages.
+
+## Run
+
+```bash
+python tool.py old_prompt.md new_prompt.md
+python tool.py old_prompt.md new_prompt.md --json
+```
+
+Exit code is `0` when no old variables were removed and `2` when the new prompt is incompatible.
+
+## Metrics shown
+
+- variables: kept, added, removed
+- sections: added, removed, changed
+- compatibility: `yes` only when no old variable disappeared
+
+## Demo fixture
+
+`examples/snapshot.json` is a compact expected JSON report shape used for review and tests can be extended from it.
+
+## Tradeoffs and non-goals
+
+- Markdown heading parsing is intentionally simple: lines starting with `#` define sections.
+- Variable syntax is only `{{name}}` with letters, numbers, and underscores.
+- No semantic judgment, LLM calls, git integration, or prompt scoring.
+
+## AI assistance and limitations
+
+This code was generated with AI assistance. Review it before relying on it for release gates. Repository files are treated as data, and the tool performs only local file reads.

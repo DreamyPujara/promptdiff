@@ -11,6 +11,7 @@ A prompt template may contain variables like `{{customer_name}}` and instruction
 ```bash
 python tool.py old_prompt.md new_prompt.md
 python tool.py old_prompt.md new_prompt.md --json
+python tool.py old_prompt.md new_prompt.md --markdown
 ```
 
 Exit code is `0` when no old variables were removed and `2` when the new prompt is incompatible.
@@ -23,12 +24,13 @@ Exit code is `0` when no old variables were removed and `2` when the new prompt 
 
 ## Demo fixture
 
-`examples/snapshot.json` is a compact expected JSON report shape used for review and tests can be extended from it.
+`examples/snapshot.json` is a compact expected JSON report shape used for review and tests. `--markdown` prints the same deterministic findings as a small review document with stable table order.
 
 ## Tradeoffs and non-goals
 
 - Markdown heading parsing is intentionally simple: lines starting with `#` define sections.
 - Variable syntax is only `{{name}}` with letters, numbers, and underscores.
+- Markdown output is for human review, not a full CommonMark renderer.
 - No semantic judgment, LLM calls, git integration, or prompt scoring.
 
 ## AI assistance and limitations

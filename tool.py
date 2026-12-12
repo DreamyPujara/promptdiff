@@ -69,6 +69,38 @@ def format_text(report):
     return "\n".join(lines)
 
 
+def _cell(values):
+    return ", ".join(values) if values else "-"
+
+
+def format_markdown(report):
+    """Return a deterministic Markdown report for reviews and snapshot tests."""
+    v, s = report["variables"], report["sections"]
+    status = "yes" if report["compatible"] else "no"
+    lines = [
+        "# promptdiff report",
+        "",
+        f"**Compatible:** {status}",
+        "",
+        "## Variables",
+        "",
+        "| status | names |",
+        "| --- | --- |",
+    ]
+    for label in ("removed", "added", "kept"):
+        lines.append(f"| {label} | {_cell(v[label])} |")
+    lines += [
+        "",
+        "## Sections",
+        "",
+        "| status | headings |",
+        "| --- | --- |",
+    ]
+    for label in ("removed", "added", "changed", "kept"):
+        lines.append(f"| {label} | {_cell(s[label])} |")
+    return "\n".join(lines)
+
+
 def read(path):
     return Path(path).read_text(encoding="utf-8")
 
@@ -79,11 +111,15 @@ def main(argv=None):
     )
     parser.add_argument("old", help="old prompt template path")
     parser.add_argument("new", help="new prompt template path")
-    parser.add_argument("--json", action="store_true", help="print machine-readable JSON")
+    out = parser.add_mutually_exclusive_group()
+    out.add_argument("--json", action="store_true", help="print machine-readable JSON")
+    out.add_argument("--markdown", action="store_true", help="print deterministic Markdown")
     args = parser.parse_args(argv)
     report = compare(read(args.old), read(args.new))
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True))
+    elif args.markdown:
+        print(format_markdown(report))
     else:
         print(format_text(report))
     return 0 if report["compatible"] else 2

@@ -16,6 +16,16 @@ python tool.py old_prompt.md new_prompt.md --markdown
 
 Exit code is `0` when no old variables were removed and `2` when the new prompt is incompatible.
 
+## Runnable demo
+
+```bash
+printf '# Task\nWrite in {{language}} for {{name}}.\n' > /tmp/old_prompt.md
+printf '# Task\nWrite clearly for {{name}}.\n## Tone | Safety\nBe calm.\n' > /tmp/new_prompt.md
+python tool.py /tmp/old_prompt.md /tmp/new_prompt.md --markdown
+```
+
+The demo reports `language` as removed, marks compatibility as `no`, and escapes `Tone | Safety` so the Markdown table remains readable.
+
 ## Metrics shown
 
 - variables: kept, added, removed

@@ -69,8 +69,12 @@ def format_text(report):
     return "\n".join(lines)
 
 
+def _escape_markdown_cell(value):
+    return value.replace("\\", "\\\\").replace("|", "\\|")
+
+
 def _cell(values):
-    return ", ".join(values) if values else "-"
+    return ", ".join(_escape_markdown_cell(v) for v in values) if values else "-"
 
 
 def format_markdown(report):
